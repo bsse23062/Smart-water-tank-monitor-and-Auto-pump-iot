@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "author": "student",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultra", "top": -120, "left": 150, "attrs": { "distance": "40" } },
+    { "type": "wokwi-led", "id": "pump", "top": 20, "left": 260, "attrs": { "color": "blue" } }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "ultra:VCC", "esp:VIN", "red", [ "v0" ] ],
+    [ "ultra:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "ultra:TRIG", "esp:D5", "green", [ "v0" ] ],
+    [ "ultra:ECHO", "esp:D18", "orange", [ "v0" ] ],
+    [ "pump:A", "esp:D26", "blue", [ "v0" ] ],
+    [ "pump:C", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

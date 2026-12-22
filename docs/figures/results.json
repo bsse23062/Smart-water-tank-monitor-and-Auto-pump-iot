@@ -1,0 +1,98 @@
+{
+ "A_ticks": 1500,
+ "A_pump_starts": 6,
+ "A_switches_fsm": 11,
+ "A_min_level": 19.33,
+ "A_max_level": 90.37,
+ "A_fault_ticks": 0,
+ "A_warning_lead_mean_ticks": 11.2,
+ "A_warning_lead_min_ticks": 6,
+ "A_switches_naive": 522,
+ "B_first_filling_tick": 133,
+ "B_first_fault_tick": 148,
+ "B_pump_on_ticks_before_fault": 15,
+ "B_pump_on_after_fault_first_20": 0,
+ "model": {
+  "version": 1,
+  "train_samples": 4000,
+  "test_samples": 1000,
+  "accuracy": 0.966,
+  "precision": 0.8977,
+  "recall": 0.9415,
+  "tp": 193,
+  "tn": 773,
+  "fp": 22,
+  "fn": 12
+ },
+ "sens_thresholds": [
+  {
+   "low": 10,
+   "high": 80,
+   "starts": 10,
+   "min_level": 9.0,
+   "pump_on_pct": 32.4
+  },
+  {
+   "low": 20,
+   "high": 80,
+   "starts": 13,
+   "min_level": 19.1,
+   "pump_on_pct": 33.1
+  },
+  {
+   "low": 20,
+   "high": 90,
+   "starts": 11,
+   "min_level": 18.9,
+   "pump_on_pct": 32.6
+  },
+  {
+   "low": 20,
+   "high": 95,
+   "starts": 10,
+   "min_level": 19.3,
+   "pump_on_pct": 33.0
+  },
+  {
+   "low": 30,
+   "high": 90,
+   "starts": 13,
+   "min_level": 29.0,
+   "pump_on_pct": 33.4
+  }
+ ],
+ "sens_warning": [
+  {
+   "threshold": 0.3,
+   "warnings": 54,
+   "true": 35,
+   "false": 19,
+   "precision": 0.648,
+   "mean_lead": 16.2
+  },
+  {
+   "threshold": 0.5,
+   "warnings": 55,
+   "true": 49,
+   "false": 6,
+   "precision": 0.891,
+   "mean_lead": 12.6
+  },
+  {
+   "threshold": 0.7,
+   "warnings": 44,
+   "true": 44,
+   "false": 0,
+   "precision": 1.0,
+   "mean_lead": 7.2
+  },
+  {
+   "threshold": 0.9,
+   "warnings": 0,
+   "true": 0,
+   "false": 0,
+   "precision": null,
+   "mean_lead": null
+  }
+ ]
+}
