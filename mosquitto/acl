@@ -1,0 +1,13 @@
+# Patterns apply to every user; %u = certificate Common Name (node01, node02, ota, bridge)
+pattern write aq/%u/telemetry
+pattern write aq/%u/status
+pattern write aq/%u/ota_status
+pattern read  aq/%u/ota
+
+user bridge
+topic read aq/+/telemetry
+topic read aq/+/status
+topic read aq/+/ota_status
+
+user ota
+topic write aq/+/ota
