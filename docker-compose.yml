@@ -1,0 +1,47 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.18
+    ports: ["8883:8883"]
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/acl:/mosquitto/config/acl:ro
+      - ./certs:/mosquitto/certs:ro
+      - mosq-data:/mosquitto/data
+    restart: unless-stopped
+  influxdb:
+    image: influxdb:2.7
+    ports: ["8086:8086"]
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: adminpass123
+      DOCKER_INFLUXDB_INIT_ORG: uni
+      DOCKER_INFLUXDB_INIT_BUCKET: water
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: my-super-token
+    volumes: ["influx-data:/var/lib/influxdb2"]
+    restart: unless-stopped
+  grafana:
+    image: grafana/grafana:10.4.2
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - graf-data:/var/lib/grafana
+    depends_on: [influxdb]
+    restart: unless-stopped
+  bridge:
+    build: ./bridge
+    environment:
+      INFLUX_URL: http://influxdb:8086
+      INFLUX_TOKEN: my-super-token
+      INFLUX_ORG: uni
+      INFLUX_BUCKET: water
+    volumes: ["./certs:/certs:ro"]
+    depends_on: [mosquitto, influxdb]
+    restart: unless-stopped
+volumes:
+  mosq-data: {}
+  influx-data: {}
+  graf-data: {}
